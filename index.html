@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INK &amp; IRON | Tattoo Studio</title>
+  <meta name="description" content="Modern tattoo studio template for artists and studios." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0e0e0e;
+      --text: #ffffff;
+      --accent: #c8a96e;
+      --muted: #b9b9b9;
+      --card: #171717;
+      --border: #272727;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--max-width));
+      margin-inline: auto;
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", serif;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+    }
+
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 5vw, 2.4rem);
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      max-width: 68ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: #0b0b0b;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-inner {
+      text-align: center;
+      width: 100%;
+      padding: 6rem 0 4rem;
+    }
+
+    .hero-kicker {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 10vw, 5rem);
+      margin-bottom: 0.8rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: clamp(1rem, 3.5vw, 1.25rem);
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      border: 1px solid var(--accent);
+      color: var(--bg);
+      background: var(--accent);
+      padding: 0.85rem 1.3rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    .about-stats {
+      display: grid;
+      gap: 0.75rem;
+      grid-template-columns: 1fr;
+      margin-top: 1.5rem;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 1rem;
+      text-align: center;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+    }
+
+    .card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      margin-bottom: 0.9rem;
+      border: 1px solid var(--border);
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .meta {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .price {
+      color: var(--accent);
+      font-family: "Playfair Display", serif;
+      font-size: 1.45rem;
+      margin: 0.35rem 0 0.5rem;
+    }
+
+    form {
+      display: grid;
+      gap: 0.85rem;
+      max-width: 700px;
+    }
+
+    label {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+      display: inline-block;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: #101010;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.78rem 0.85rem;
+      font: inherit;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0 2.4rem;
+      font-size: 0.95rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      gap: 0.7rem;
+      color: var(--muted);
+    }
+
+    .footer-ig {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text);
+      width: fit-content;
+    }
+
+    .footer-ig svg {
+      width: 1rem;
+      height: 1rem;
+      fill: currentColor;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      will-change: opacity, transform;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (min-width: 640px) {
+      .about-stats {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      section {
+        padding: 5.5rem 0;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .cards {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-inner fade-in">
+      <p class="hero-kicker"><!-- EDIT: hero top text -->Custom Tattoo Studio</p>
+      <h1><!-- EDIT: studio name -->INK &amp; IRON</h1>
+      <p><!-- EDIT: hero tagline -->Where Art Meets Skin</p>
+      <a class="btn" href="#booking"><!-- EDIT: hero button text -->Book a Session</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="fade-in">
+      <div class="container">
+        <h2 class="section-title">About</h2>
+        <p class="section-subtitle">
+          <!-- EDIT: about paragraph -->
+          We are a detail-driven studio focused on timeless work, clean technique, and a calm client experience from consultation to final session.
+        </p>
+        <div class="about-stats">
+          <div class="stat"><!-- EDIT: stat 1 -->10+ years</div>
+          <div class="stat"><!-- EDIT: stat 2 -->500+ tattoos</div>
+          <div class="stat"><!-- EDIT: stat 3 -->5 star rating</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="fade-in">
+      <div class="container">
+        <h2 class="section-title">Gallery</h2>
+        <p class="section-subtitle">A selection of recent work and custom pieces.</p>
+        <div class="gallery-grid">
+          <!-- EDIT: gallery image URLs -->
+          <figure class="gallery-item"><img src="https://picsum.photos/seed/tattoo-1/800/900" alt="Tattoo artwork sample 1" loading="lazy" /></figure>
+          <figure class="gallery-item"><img src="https://picsum.photos/seed/tattoo-2/800/900" alt="Tattoo artwork sample 2" loading="lazy" /></figure>
+          <figure class="gallery-item"><img src="https://picsum.photos/seed/tattoo-3/800/900" alt="Tattoo artwork sample 3" loading="lazy" /></figure>
+          <figure class="gallery-item"><img src="https://picsum.photos/seed/tattoo-4/800/900" alt="Tattoo artwork sample 4" loading="lazy" /></figure>
+          <figure class="gallery-item"><img src="https://picsum.photos/seed/tattoo-5/800/900" alt="Tattoo artwork sample 5" loading="lazy" /></figure>
+          <figure class="gallery-item"><img src="https://picsum.photos/seed/tattoo-6/800/900" alt="Tattoo artwork sample 6" loading="lazy" /></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="artists" class="fade-in">
+      <div class="container">
+        <h2 class="section-title">Artists</h2>
+        <p class="section-subtitle">Meet the team behind the ink.</p>
+        <div class="cards">
+          <article class="card">
+            <img src="https://picsum.photos/seed/artist-1/700/800" alt="Portrait of tattoo artist 1" loading="lazy" />
+            <h3><!-- EDIT: artist 1 name -->Mia Carter</h3>
+            <p class="meta"><!-- EDIT: artist 1 specialty -->blackwork</p>
+          </article>
+          <article class="card">
+            <img src="https://picsum.photos/seed/artist-2/700/800" alt="Portrait of tattoo artist 2" loading="lazy" />
+            <h3><!-- EDIT: artist 2 name -->Ethan Reyes</h3>
+            <p class="meta"><!-- EDIT: artist 2 specialty -->realism</p>
+          </article>
+          <article class="card">
+            <img src="https://picsum.photos/seed/artist-3/700/800" alt="Portrait of tattoo artist 3" loading="lazy" />
+            <h3><!-- EDIT: artist 3 name -->Sora Tanaka</h3>
+            <p class="meta"><!-- EDIT: artist 3 specialty -->japanese</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="fade-in">
+      <div class="container">
+        <h2 class="section-title">Services &amp; Pricing</h2>
+        <p class="section-subtitle">Transparent starting rates for common requests.</p>
+        <div class="cards">
+          <article class="card">
+            <h3><!-- EDIT: service 1 title -->Consultation</h3>
+            <p class="price"><!-- EDIT: service 1 price -->Free</p>
+            <p><!-- EDIT: service 1 description -->A 30-minute design and placement consultation before your first session.</p>
+          </article>
+          <article class="card">
+            <h3><!-- EDIT: service 2 title -->Small Tattoo</h3>
+            <p class="price"><!-- EDIT: service 2 price -->$80+</p>
+            <p><!-- EDIT: service 2 description -->Ideal for minimal symbols, initials, and fine-line details.</p>
+          </article>
+          <article class="card">
+            <h3><!-- EDIT: service 3 title -->Full Sleeve</h3>
+            <p class="price"><!-- EDIT: service 3 price -->$800+</p>
+            <p><!-- EDIT: service 3 description -->Multi-session custom concept with shading, color, and full arm coverage.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking" class="fade-in">
+      <div class="container">
+        <h2 class="section-title">Booking</h2>
+        <p class="section-subtitle">Send your idea and preferred date. We will get back to you shortly.</p>
+        <form action="#" method="post">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your full name" required />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div>
+            <label for="date">Preferred Date</label>
+            <input id="date" name="preferred_date" type="date" required />
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us your tattoo idea, size, placement, and style..." required></textarea>
+          </div>
+          <button class="btn" type="submit">Send Request</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fade-in">
+    <div class="container footer-grid">
+      <p><!-- EDIT: address -->123 Ink Street, Your City, ST 10001</p>
+      <p><!-- EDIT: phone -->+1 (000) 123-4567</p>
+      <a class="footer-ig" href="#" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+          <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5Zm8.88 1.12a1.12 1.12 0 1 1 0 2.25 1.12 1.12 0 0 1 0-2.25ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+        </svg>
+        <span><!-- EDIT: Instagram handle -->@yourstudio</span>
+      </a>
+      <p><!-- EDIT: copyright -->© 2026 INK &amp; IRON. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.15
+      }
+    );
+
+    document.querySelectorAll(".fade-in").forEach((el) => {
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
